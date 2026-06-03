@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quest Planner RPG</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <h2>⚔ Quest Planner</h2>
+    </div>
+
+    <nav>
+        <ul>
+
+            <li class="nav-item active" data-section="dashboard">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li class="nav-item" data-section="newQuest">
+                <i class="fa-solid fa-plus"></i>
+                New Quest
+            </li>
+
+            <li class="nav-item" data-section="activeQuest">
+                <i class="fa-solid fa-list"></i>
+                Active Quests
+            </li>
+
+            <li class="nav-item" data-section="completedQuest">
+                <i class="fa-solid fa-check"></i>
+                Completed Quests
+            </li>
+
+            <li class="nav-item" data-section="statistics">
+                <i class="fa-solid fa-chart-line"></i>
+                Statistics
+            </li>
+
+            <li class="nav-item" data-section="achievements">
+                <i class="fa-solid fa-trophy"></i>
+                Achievements
+            </li>
+
+        </ul>
+    </nav>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Welcome Back Adventurer ⚔</h1>
+            <p>Continue your journey and complete your quests.</p>
+        </div>
+
+        <div class="profile">
+            <span>Level <span id="playerLevel">1</span></span>
+        </div>
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="page-section">
+
+        <div class="stats-section">
+
+            <div class="card">
+                <h3>Total Quests</h3>
+                <p id="totalQuests">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Completed</h3>
+                <p id="completedQuests">0</p>
+            </div>
+
+            <div class="card">
+                <h3>XP Earned</h3>
+                <p id="xpPoints">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Current Level</h3>
+                <p id="dashboardLevel">1</p>
+            </div>
+
+        </div>
+
+        <section class="progress-section">
+
+            <h2>Overall Progress</h2>
+
+            <div class="progress-info">
+                <span>Quest Completion</span>
+                <span id="progressPercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- NEW QUEST -->
+
+    <section id="newQuest" class="page-section hidden">
+
+        <section class="quest-generator">
+
+            <h2>Create New Quest</h2>
+
+            <form id="questForm">
+
+                <input
+                    type="text"
+                    id="questName"
+                    placeholder="Enter Quest Name"
+                    required
+                >
+
+                <textarea
+                    id="questDescription"
+                    placeholder="Quest Description">
+                </textarea>
+
+                <select id="questDuration">
+
+                    <option value="">Select Duration</option>
+
+                    <option value="1 Day">1 Day Mission</option>
+
+                    <option value="1 Week">1 Week Challenge</option>
+
+                    <option value="1 Month">1 Month Journey</option>
+
+                    <option value="1 Year">1 Year Adventure</option>
+
+                </select>
+
+                <select id="questDifficulty">
+
+                    <option value="">Difficulty</option>
+
+                    <option value="Easy">Easy</option>
+
+                    <option value="Medium">Medium</option>
+
+                    <option value="Hard">Hard</option>
+
+                    <option value="Legendary">Legendary</option>
+
+                </select>
+
+                <button type="submit">
+                    Start Quest
+                </button>
+
+            </form>
+
+        </section>
+
+    </section>
+
+    <!-- ACTIVE QUESTS -->
+
+    <section id="activeQuest" class="page-section hidden">
+
+        <h2>Active Quests</h2>
+
+        <div id="questContainer"></div>
+
+    </section>
+
+    <!-- COMPLETED QUESTS -->
+
+    <section id="completedQuest" class="page-section hidden">
+
+        <h2>Completed Quests</h2>
+
+        <div id="completedQuestContainer"></div>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section id="statistics" class="page-section hidden">
+
+        <div class="stats-section">
+
+            <div class="card">
+                <h3>Total Quests</h3>
+                <p id="statsTotal">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Completed Quests</h3>
+                <p id="statsCompleted">0</p>
+            </div>
+
+            <div class="card">
+                <h3>XP</h3>
+                <p id="statsXP">0</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+
+    <section id="achievements" class="page-section hidden">
+
+        <h2>Achievements</h2>
+
+        <div class="achievement-grid">
+
+            <div class="achievement">
+                🏅 First Quest
+            </div>
+
+            <div class="achievement">
+                🔥 7 Day Streak
+            </div>
+
+            <div class="achievement">
+                ⚔ 50 Tasks Completed
+            </div>
+
+            <div class="achievement">
+                👑 Quest Master
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

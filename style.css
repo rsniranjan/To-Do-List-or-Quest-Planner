@@ -1,0 +1,355 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0b1120;
+    color:white;
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar{
+    width:260px;
+    background:#111827;
+    padding:25px;
+    border-right:1px solid rgba(255,255,255,0.08);
+    position:fixed;
+    left:0;
+    top:0;
+    height:100vh;
+    z-index:1000;
+}
+
+.logo{
+    margin-bottom:40px;
+}
+
+.logo h2{
+    color:#38bdf8;
+    font-size:26px;
+    text-align:center;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:15px;
+    margin-bottom:12px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s ease;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#d1d5db;
+}
+
+.sidebar ul li:hover{
+    background:#1e293b;
+    color:#38bdf8;
+    transform:translateX(5px);
+}
+
+.sidebar ul li.active{
+    background:#38bdf8;
+    color:#000;
+    font-weight:bold;
+}
+
+.main-content{
+    margin-left:260px;
+    width:100%;
+    padding:30px;
+}
+
+.page-section{
+    display:block;
+    animation:fadeIn .3s ease;
+}
+
+.hidden{
+    display:none;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.topbar h1{
+    font-size:32px;
+    margin-bottom:5px;
+}
+
+.topbar p{
+    color:#94a3b8;
+}
+
+.profile{
+    background:#1e293b;
+    padding:12px 20px;
+    border-radius:15px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+.stats-section{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.card{
+    background:#111827;
+    padding:25px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,0.05);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px rgba(56,189,248,0.3);
+}
+
+.card h3{
+    color:#94a3b8;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:32px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+.quest-generator{
+    background:#111827;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:35px;
+}
+
+.quest-generator h2{
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+#questForm{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+#questForm input,
+#questForm textarea,
+#questForm select{
+    background:#1e293b;
+    border:none;
+    color:white;
+    padding:14px;
+    border-radius:12px;
+    outline:none;
+}
+
+#questForm textarea{
+    resize:none;
+    height:120px;
+}
+
+#questForm button{
+    background:#38bdf8;
+    color:black;
+    border:none;
+    padding:15px;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#questForm button:hover{
+    background:#0ea5e9;
+    transform:scale(1.02);
+}
+
+#questContainer,
+#completedQuestContainer{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.quest-card{
+    background:#111827;
+    padding:20px;
+    border-radius:18px;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.quest-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 15px rgba(56,189,248,0.2);
+}
+
+.quest-card h3{
+    margin-bottom:10px;
+}
+
+.quest-card p{
+    color:#94a3b8;
+    margin-bottom:15px;
+}
+
+.quest-info{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+.progress-bar{
+    width:100%;
+    height:12px;
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(
+        90deg,
+        #38bdf8,
+        #06b6d4
+    );
+    border-radius:20px;
+    transition:0.5s ease;
+}
+
+.progress-section{
+    background:#111827;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:35px;
+}
+
+.progress-section h2{
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.achievement-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.achievement{
+    background:#111827;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.achievement:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(56,189,248,0.3);
+}
+
+#activeQuest h2,
+#completedQuest h2,
+#statistics h2,
+#achievements h2{
+    margin-bottom:25px;
+    color:#38bdf8;
+}
+
+button{
+    transition:.3s;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#38bdf8;
+    border-radius:10px;
+}
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:80px;
+        overflow:hidden;
+    }
+
+    .logo h2{
+        font-size:16px;
+    }
+
+    .sidebar ul li{
+        justify-content:center;
+    }
+
+    .main-content{
+        margin-left:80px;
+    }
+}
+
+@media(max-width:700px){
+
+    .topbar{
+        flex-direction:column;
+        gap:20px;
+        align-items:flex-start;
+    }
+
+    .stats-section{
+        grid-template-columns:1fr;
+    }
+
+    #questContainer,
+    #completedQuestContainer{
+        grid-template-columns:1fr;
+    }
+}
